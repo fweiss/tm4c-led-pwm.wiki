@@ -15,7 +15,6 @@ Most of the MCU's interesting functionality does not lie in the instruction set,
 - peripheral block diagram
 - register map
 - register descriptions
-
 - register, register field, and register bit definitions
 
 This for upwards of a dozen peripherals.
