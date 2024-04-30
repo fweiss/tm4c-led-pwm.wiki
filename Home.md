@@ -26,6 +26,20 @@ For example, here is a symbolic register used in the example MCU: ``GPIODIR``. T
 - an offset in a block of addresses for the port
 - a macro for read/write access to the register
 
+## Comparisons
+### [1] direct register
+```
+GPIO_DIR(GPIOF) |= GPIO2;
+```
+### [2] Object
+```
+DigitalPin<PortF, Pin2> pin;
+pin.outputEnable = true;
+```
+The notable differences between [1] and [2] are:
+- ``GPIO_DIR`` vs ``outputEnable``
+- ``|=`` vs ``= true``
+
 ## libcm4
 Here is the code ladder for a particular function:
 ```
