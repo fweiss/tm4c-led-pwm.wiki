@@ -17,7 +17,7 @@ Most of the MCU's interesting functionality does not lie in the instruction set,
 - register descriptions
 - register, register field, and register bit definitions
 
-This for upwards of a dozen peripherals.
+This pattern is applied to upwards of a dozen peripherals.
 
 A peripheral's registers are typically refered to via symbolic names. The names are typically acronyms.
 
