@@ -16,6 +16,17 @@ Most of the MCU's interesting functionality does not lie in the instruction set,
 - register map
 - register descriptions
 
+- register, register field, and register bit definitions
+
+This for upwards of a dozen peripherals.
+
+A peripheral's registers are typically refered to via symbolic names. The names are typically acronyms.
+
+For example, here is a symbolic register used in the example MCU: ``GPIODIR``. This symbol represents:
+- GPIO Direction (used to select the input output mode of a GPIO pin)
+- an offset in a block of addresses for the port
+- a macro for read/write access to the register
+
 ## libcm4
 Here is the code ladder for a particular function:
 ```
@@ -27,16 +38,6 @@ static inline void gpio_write(uint32_t gpioport, uint8_t gpios, uint8_t data)
 ...
 #define MMIO16(addr)		(*(volatile uint16_t *)(addr))
 ```
-- register, register field, and register bit definitions
-
-This for upwards of a dozen peripherals.
-
-A peripheral's registers are typically refered to via symbolic names. The names are typically acronyms.
-
-For example, here is a symbolic register used in the example MCU: ``GPIODIR``. This symbol represents:
-- GPIO Direction (used to select the input output mode of a GPIO pin)
-- an offset in a block of addresses for the port
-- a macro for read/write access to the register
 
 
 
