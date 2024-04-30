@@ -15,6 +15,18 @@ Most of the MCU's interesting functionality does not lie in the instruction set,
 - peripheral block diagram
 - register map
 - register descriptions
+
+## libcm4
+Here is the code ladder for a particular function:
+```
+gpio_set(RGB_PORT, LED_G);
+...
+static inline void gpio_write(uint32_t gpioport, uint8_t gpios, uint8_t data)
+...
+#define GPIO_DIR(port)			MMIO32((port) + 0x400)
+...
+#define MMIO16(addr)		(*(volatile uint16_t *)(addr))
+```
 - register, register field, and register bit definitions
 
 This for upwards of a dozen peripherals.
