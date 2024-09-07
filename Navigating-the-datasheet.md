@@ -16,3 +16,5 @@ Most of the MCU's interesting functionality does not lie in the instruction set,
 - register, register field, and register bit definitions
 
 This pattern is applied to upwards of a dozen peripherals.
+
+[The TI TMC4C123g datasheet](https://www.ti.com/lit/ds/symlink/tm4c123gh6pm.pdf)
