@@ -45,7 +45,7 @@ The notable differences between [1] and [2] are:
 Form [1] requires referring to the libcm4 macros and the tm4c data sheet. Form [2] 
 almost fluently reads "For pin 2 on port F, enable output".
 
-## libcm4
+## libopencm4
 Here is the code ladder for a particular function:
 ```
 gpio_set(RGB_PORT, LED_G);
