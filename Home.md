@@ -1,4 +1,4 @@
-An intuitive HAL for a TI tm4c123g MCU
+## An intuitive HAL for a TI tm4c123g MCU
 
 A peripheral's registers are typically refered to via symbolic names. The names are typically acronyms.
 
@@ -6,6 +6,8 @@ For example, here is a symbolic register used in the example MCU: ``GPIODIR``. T
 - GPIO Direction (used to select the input output mode of a GPIO pin)
 - an offset in a block of addresses for the port
 - a macro for read/write access to the register
+
+> Can C++ be used to make a more intuitive low-level API without sacrificing run-time efficiency?
 
 ## Comparisons
 ### [1] Direct register
@@ -26,8 +28,8 @@ The notable differences between [1] and [2] are:
 Form [1] requires referring to the libcm4 macros and the tm4c data sheet. Form [2] 
 almost fluently reads "For pin 2 on port F, enable output".
 
-## libopencm4
-Here is the code ladder for a particular function:
+## libopencm3
+Here is the code ladder for a particular lobopencm3 function:
 ```
 gpio_set(RGB_PORT, LED_G);
 ...
