@@ -3,16 +3,16 @@ Some people may object to
 This use operator overloading which is a well-known code smell in C++ code.
 However the assignment operator "=" is considerably different that arithmetic operators,
 such as "+", "/".
-The latter should have no side effects. For example when we see (where T generalizes a type):
+The latter should have no side effects. For example when we see (where T generalizes a type, such as int):
 ```
 T a = 1;
 T b = 3;
 T c = 4;
 a = b + c;
 ```
-We expect ``a`` to be mutated and equal to 7, while ``b`` and ``c`` remain unchanged, unmutated.
+We expect ``a`` to be _mutated _and equal to 7, while ``b`` and ``c`` remain unchanged, _unmutated_.
 
-The assignment operator "=" is different. It does mutate the LHS.
+The assignment operator "=" is different. It does _mutate _the LHS.
 
 We can use the assignment operator to mutate bits as well. For example:
 ```
