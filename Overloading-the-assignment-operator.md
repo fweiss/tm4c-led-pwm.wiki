@@ -17,7 +17,7 @@ The assignment operator "=" is different. It does _mutate_ the LHS.
 We can use the assignment operator to mutate bits as well. For example:
 ```
 struct SomeRegister {
-    boolsomeBit : 1;
+    bool someBit : 1;
 } reg;
 reg.someBit = true;
 ```
