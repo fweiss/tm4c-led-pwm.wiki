@@ -1,6 +1,6 @@
 Some people may object to 
 ``PortA.clockEnable = true;``
-This use operator overloading which is a well-known code smell in C++ code.
+This employs C++ operator overloading which is a well-known code smell.
 However the assignment operator "=" is considerably different than arithmetic operators,
 such as "+", "/".
 The latter should have no side effects. For example when we see (where T generalizes a type, such as int):
