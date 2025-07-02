@@ -10,9 +10,9 @@ T b = 3;
 T c = 4;
 a = b + c;
 ```
-We expect ``a`` to be _mutated _and equal to 7, while ``b`` and ``c`` remain unchanged, _unmutated_.
+We expect ``a`` to be _mutated_ and equal to 7, while ``b`` and ``c`` remain unchanged, _unmutated_.
 
-The assignment operator "=" is different. It does _mutate _the LHS.
+The assignment operator "=" is different. It does _mutate_ the LHS.
 
 We can use the assignment operator to mutate bits as well. For example:
 ```
@@ -24,8 +24,9 @@ reg.someBit = true;
 We expect ``someBit`` to now be true.
 
 So now let's turn to using this for manipulating bits in MMIO registers.
+We will overload the asignment operator which give the same effect as in th bitfield example above.
 
-Here's the code (simplified for tis illustration):
+Here's the code (simplified for this illustration):
 ```
 template<uint32_t registerAddress, uint8_t bitNumber>
 struct RegisterBit {
@@ -44,3 +45,7 @@ struct Port {
 Port portA;
 portA.clockEnable = 1;
 ```
+Here we declare a struct template ``RegisterBit``.
+It has two template parameters, ``registerAddress`` and ``bitNumber``.
+It has a member function ``operator=`` which overloads the assignment operator "=".
+That member function take a single boolean parameter ``onoff``.
