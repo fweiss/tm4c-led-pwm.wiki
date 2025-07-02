@@ -1,21 +1,45 @@
 Some people may object to 
 ``PortA.clockEnable = true;``
+This use operator overloading which is a well-known code smell in C++ code.
+However the assignment operator "=" is considerably different that arithmetic operators,
+such as "+", "/".
+The latter should have no side effects. For example when we see (where T generalizes a type):
+```
+T a = 1;
+T b = 3;
+T c = 4;
+a = b + c;
+```
+We expect ``a`` to be mutated and equal to 7, while ``b`` and ``c`` remain unchanged, unmutated.
 
-Here's the code:
+The assignment operator "=" is different. It does mutate the LHS.
+
+We can use the assignment operator to mutate bits as well. For example:
+```
+struct SomeRegister {
+    boolsomeBit : 1;
+} reg;
+reg.someBit = true;
+```
+We expect ``someBit`` to now be true.
+
+So now let's turn to using this for manipulating bits in MMIO registers.
+
+Here's the code (simplified for tis illustration):
 ```
 template<uint32_t registerAddress, uint8_t bitNumber>
 struct RegisterBit {
     void inline operator=(bool onoff) {
         const uint32_t bitmask = (1 << bitNumber);
         if (onoff) {
-            *(volatile uint32_t*)registerAddress |= bitmask ;
+            *(volatile uint32_t*)registerAddress |= bitmask;
         } else {
-            *(volatile uint32_t*)registerAddress &= ~ bitmask ;
+            *(volatile uint32_t*)registerAddress &= ~ bitmask;
         }
     }
 };
 struct Port {
-    RegisterBit<0x40023820, 0> clockEnable;
+    RegisterBit<0x40022380, 0> clockEnable;
 };
 Port portA;
 portA.clockEnable = 1;
