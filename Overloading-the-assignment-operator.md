@@ -53,4 +53,15 @@ The body of the function defines a bitmask using the shift operatore "<<" and th
 The body also has does a branch depending on the method parameter ``onoff``.
 The true branch uses the ``|=`` operator to set the bit, while the false branch uses the idiomatic ``&= ~`` expression to clear the bit.
 
+The last line in the illustration shows the usage of this code for setting a bit in an MMIO register.
+The ``portA`` variable is an object that has a member variable ``clockEnable``.
+That member variable is a struct template instance with the given register address and bit number.
+The assingment operator "=" invokes the ``operator=`` method, passing the value ``true``.
+The invocation of the ``operator=`` method, called with a value of true, cause the following to be exacuted:
+```
+*(volatile uint32_t*)0x40022380 |= 0x00000001;
+```
+This gives the desired effect of setting bit number 0 in the MMIO register at address 0x40022380.
+
+
 
