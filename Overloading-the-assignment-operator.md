@@ -24,14 +24,14 @@ reg.someBit = true;
 We expect ``someBit`` to now be true.
 
 So now let's turn to using this for manipulating bits in MMIO registers.
-We will overload the asignment operator which give the same effect as in th bitfield example above.
+We will overload the asignment operator which will give the same effect as in the bitfield example above.
 
 Here's the code (simplified for this illustration):
 ```
 template<uint32_t registerAddress, uint8_t bitNumber>
 struct RegisterBit {
     void inline operator=(bool onoff) {
-        const uint32_t bitmask = (1 << bitNumber);
+        constexpr uint32_t bitmask = (1 << bitNumber);
         if (onoff) {
             *(volatile uint32_t*)registerAddress |= bitmask;
         } else {
@@ -43,9 +43,14 @@ struct Port {
     RegisterBit<0x40022380, 0> clockEnable;
 };
 Port portA;
-portA.clockEnable = 1;
+portA.clockEnable = true;
 ```
 Here we declare a struct template ``RegisterBit``.
 It has two template parameters, ``registerAddress`` and ``bitNumber``.
 It has a member function ``operator=`` which overloads the assignment operator "=".
 That member function take a single boolean parameter ``onoff``.
+The body of the function defines a bitmask using the shift operatore "<<" and the struct template's bitNumber parameter.
+The body also has does a branch depending on the method parameter ``onoff``.
+The true branch uses the ``|=`` operator to set the bit, while the false branch uses the idiomatic ``&= ~`` expression to clear the bit.
+
+
