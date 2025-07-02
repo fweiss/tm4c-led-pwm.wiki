@@ -24,7 +24,7 @@ reg.someBit = true;
 We expect ``someBit`` to now be true.
 
 So now let's turn to using this for manipulating bits in MMIO registers.
-We will overload the asignment operator which will give the same effect as in the bitfield example above.
+We will overload the assignment operator, "=", which will give the same effect as in the bitfield example above.
 
 Here's the code (simplified for this illustration):
 ```
