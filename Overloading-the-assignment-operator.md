@@ -85,5 +85,12 @@ I think it was actually this prompt of mine that cleared things up:
 > which is actually true. it's just that they think it's ordinary memory, not MMIO. to me, the symbol "gpioAClock" very 
 > strongly implies this is related to MMIO, not regular memory
 
+As a followup, I asked it if the there were non-MMIO cases where the assignment operation had side effects. It listed quite a few.
+It also noted that context was important to signel the presence of side effects.
+
+> I think the objections come from C programmers who are quite unaware of the C++ usages, such as std::unique_ptr.
+> But even then, there are a few examples in C where a global variable changes the behavior of the program, such
+> as reassigning stdin, etc.
+
 
 
