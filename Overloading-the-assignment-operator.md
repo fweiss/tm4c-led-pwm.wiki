@@ -73,6 +73,17 @@ I started a discussion of this on reddit. What I heard was:
 - some questioned the semantic alignment of the assignemnt operator
 - it helped when I disentangled the assignmet operator from operator overloading in general
 
+I had an engaging chat with o4. At first it also objected to using the assingment operator that way. I think
+when I pointed out that the bitfield usage was the same, it softened up. It did conclude with the following caveats:
+- it's not the semantics, it's audience expectations
+- choose names that disambiguate that it is an MMIO access
+- add ``operator bool()`` to clarify the intention
+- disable copy/move to avoid accidental misuse
+
+I think it was actually this prompt of mine that cleared things up:
+> it's kind of weird to me how people interpret gpioAClock = true. they seem to assume that it's setting a bit in memory, 
+> which is actually true. it's just that they think it's ordinary memory, not MMIO. to me, the symbol "gpioAClock" very 
+> strongly implies this is related to MMIO, not regular memory
 
 
 
