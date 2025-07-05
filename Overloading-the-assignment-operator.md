@@ -80,8 +80,7 @@ Comparison of interfaces:
 - Bare metal (CMSIS): ``RCC->AHB1ENR |= (1 << 0);``
 - CMSIS+ (opencm3): ``periph_clock_enable(RCC_GPIOA);``
 - STM32 HAL: ``__HAL_RCC_GPIOA_CLK_ENABLE();``
-
-My C++ version: PortA.clockEnable = true;
+- My C++ version: ``PortA.clockEnable = true;``
 
 I had an engaging chat with o4. At first it also objected to using the assingment operator that way. I think
 when I pointed out that the bitfield usage was the same, it softened up. It did conclude with the following caveats:
