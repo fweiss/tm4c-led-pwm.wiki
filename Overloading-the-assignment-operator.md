@@ -64,5 +64,15 @@ The invocation of the ``operator=`` method, called with a value of true, cause t
 ```
 This gives the desired effect of setting bit number 0 in the MMIO register at address 0x40022380.
 
+## Objections
+I started a discussion of this on reddit. What I heard was:
+- Some alredy use C++ exclusicely for embedded projects
+- some are in favor of using C++
+- the usual crowd of C++ haters
+- the stigma of operator overloading
+- some questioned the semantic alignment of the assignemnt operator
+- it helped when I disentangled the assignmet operator from operator overloading in general
+
+
 
 
