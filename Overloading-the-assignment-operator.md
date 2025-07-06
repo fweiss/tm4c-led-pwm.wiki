@@ -73,7 +73,7 @@ I started a discussion of this on reddit. What I heard was:
 - some questioned the semantic alignment of the assignemnt operator
 - it helped when I disentangled the assignmet operator from operator overloading in general
 
-There were many who prefered a procedural interface. For example ``portA.enableClock()`` or Enable_Clock(portA)``.
+There were many who prefered a procedural interface. For example ``portA.enableClock()`` or ``Enable_Clock(portA)``.
 I could concede this, but I still hold that ``portA.clockEnable = true`` is more object oriented and direct.
 
 Comparison of interfaces:
