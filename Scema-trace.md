@@ -1,6 +1,16 @@
 trace of a high-level assignment through the templater layers.
 
-Exmple
+## RegisterAccess [register.h]
+This class defines the primitive, low-level ways to access a register.
+Tells ther compiler to reinterpret a long integer into a volatile pointer dereference.
+
+## Register [register.h]
+Extends the Register class with bit, field, and other structured access methods.
+Uses operator overloading, such as ``operator=()``, to expose a non-function call API.
+Even though operator overloading is typically implemented via function call,
+the compiler can collapse it as inline code.
+
+## Exmple trace
 ```
 [1]    TimerBlock<TimerBlockIndex::Timer2> timerBlock;
 [2]    timerBlock.clockEnable = true; // 400F E604
