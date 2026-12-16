@@ -48,6 +48,7 @@ A time block has two components:
 This expands to ``RegisterBit<S.RCGCTIMER, TimerBlockIndex::Timer2>``, where
 - ``S.RCGCTIMER`` expands to ``base + 0x604`` => 0X400FE604 [in addresse.h]
 - ``TimerBlockIndex::Timer2`` expands to 2 [in timers.h]
+
 In other words, bit 2 of register ``0X400FE604``.
-Since the class is ``RegisterBity``, ``clockEnable` presents a boolena getter/setter on that bit.
+Since the class is ``RegisterBit``, ``clockEnable`` presents a boolena getter/setter on that bit.
 
