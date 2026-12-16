@@ -10,6 +10,21 @@ Uses operator overloading, such as ``operator=()``, to expose a non-function cal
 Even though operator overloading is typically implemented via function call,
 the compiler can collapse it as inline code.
 
+## addresses.h
+This provides a structured set of ``static constexpr`` definitionsm for the MMIO registers.
+This mirrors the low-levl CMSIS defines.
+Hower, instead of being preprocessor defines in a flat namespace,
+it organizes and structures them.
+
+## timer.h
+This provide a semantic layer on top of Register to access the timer control registers.
+It has to deal with some complexity because the timer register are spread across
+sections of the MMIO address space.
+
+## common.h
+Many registers hacve multibit field for configuring one-of-many options.
+This file provides enums, which also alloed for typs-safe setting.
+
 ## Exmple trace
 ```
 [1]    TimerBlock<TimerBlockIndex::Timer2> timerBlock;
