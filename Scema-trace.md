@@ -25,7 +25,7 @@ sections of the MMIO address space.
 Many registers hacve multibit field for configuring one-of-many options.
 This file provides enums, which also alloed for typs-safe setting.
 
-## Exmple trace
+## Example trace
 ```
 [1]    TimerBlock<TimerBlockIndex::Timer2> timerBlock;
 [2]    timerBlock.clockEnable = true; // 400F E604
@@ -37,7 +37,15 @@ in this case, the template parameter ``Timer2`` specifies the TimerBlock for tim
 The ``TimerBlock`` entity is defined in ``timer.h``.
 It extends the ``Register`` class so it can use the register accessors defined in that class.
 > could this be done with delegation or using?
+The template argument ``TimerBlockIndex::Timer2`` is found in common.h.
+
 There are three type of timer blocks/
 A time block has two components:
 - clockEnable - a RegisterBit
 - configuration - a RegisterField of type TimerBlockConfiguration
+
+### clockEnable
+This expands to ``RegisterBit<S.RCGCTIMER, TimerBlockIndex::Timer2>``, where
+- ``S.RCGCTIMER`` expands to ``base + 0x604`` => 0X400FE604
+- ``TimerBlockIndex::Timer2`` expands to 2
+in other words, bit 2 of register ``0X400FE604``
